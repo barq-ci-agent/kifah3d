@@ -522,7 +522,7 @@ function lighting() {
   ground.material.color.setRGB(0.53 - night * 0.3, 0.72 - night * 0.38, 0.42 - night * 0.18);
 }
 function stepHero(dt) {
-  let moving = false, speed = 0.62;
+  let moving = false, speed = 1.1;
   const ix = (jx || 0) + ((keys['d'] || keys['arrowright']) ? 1 : 0) - ((keys['a'] || keys['arrowleft']) ? 1 : 0);
   const iz = (jz || 0) + ((keys['s'] || keys['arrowdown']) ? 1 : 0) - ((keys['w'] || keys['arrowup']) ? 1 : 0);
   const mag = Math.hypot(ix, iz);
@@ -542,7 +542,7 @@ function stepHero(dt) {
   let dy = hero.yaw - hero.vy; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); hero.vy += dy * Math.min(1, dt * 12);
   hero.holder.position.set(hero.x, 0, hero.z); hero.holder.rotation.y = hero.vy;
   if (!hero.manual) {
-    if (moving) hero.play('walk', 0.15, 1.5);
+    if (moving) hero.play("walk", 0.15, 2.2);
     else if (act.k === 'working') hero.play('interact-right', 0.2, 1.1);
     else if (act.k === 'eating') hero.play('pick-up', 0.2, 1); else hero.play('idle', 0.25, 1);
   }
