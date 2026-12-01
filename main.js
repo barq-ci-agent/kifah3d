@@ -74,7 +74,7 @@ const camera = new THREE.PerspectiveCamera(46, 1, 0.05, 40);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x7a8a6a, 1.2); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2d6, 2.2); sun.position.set(3, 6, 2); scene.add(sun); scene.add(sun.target);
 const heroLight = new THREE.PointLight(0xffd9a0, 0, 2.2, 1.5); scene.add(heroLight);
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 52 : 44; camera.updateProjectionMatrix(); }
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 56 : 46; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ color: 0x86b86a }));
@@ -199,12 +199,12 @@ function buildWorld() {
     const [k, n] = pick(row.set); if (isReserved(x, row.z, 0.6, 0.55)) continue;
     place(k, n, x + (rnd() - 0.5) * 0.12, row.z, row.rot, 0.95 + rnd() * 0.12);
   }
-  for (const z of [0, 5]) for (const side of [-1, 1]) for (let x = -5.8; x <= 5.8; x += 0.9) {
+  for (const z of [0, 5]) for (const side of [-1]) for (let x = -5.8; x <= 5.8; x += 0.9) {
     if (Math.abs(x + 5) < 0.5 || Math.abs(x) < 0.5 || Math.abs(x - 5) < 0.5) continue;
     if (Math.abs(x - LOC.mat.x) < 0.25 && z === 0 && side === 1) continue;
     const zz = z + side * 0.43, k = Math.round((x + 6) / 0.9);
-    if (k % 3 === 0) { const t = inst('city-suburban', rnd() > 0.5 ? 'tree-large' : 'tree-small'); t.scale.setScalar(1.7); t.position.set(x, 0, zz); world.add(t); }
-    else if (k % 3 === 1) { const l = inst('city-roads', rnd() > 0.5 ? 'light-square' : 'light-curved'); l.scale.setScalar(1.5); l.position.set(x, 0, zz + (side > 0 ? 0.08 : -0.08)); l.rotation.y = side > 0 ? Math.PI : 0; world.add(l); }
+    if (k % 3 === 0) { const t = inst('city-suburban', rnd() > 0.5 ? 'tree-large' : 'tree-small'); t.scale.setScalar(1.3); t.position.set(x, 0, zz); world.add(t); }
+    else if (k % 3 === 1) { const l = inst('city-roads', rnd() > 0.5 ? 'light-square' : 'light-curved'); l.scale.setScalar(1.1); l.position.set(x, 0, zz + (side > 0 ? 0.08 : -0.08)); l.rotation.y = side > 0 ? Math.PI : 0; world.add(l); }
   }
   for (let i = 0; i < 18; i++) { const x = -5.4 + rnd() * 10.8, z = 2.9 + rnd() * 0.5; if (Math.abs(x + 5) < 0.6 || Math.abs(x) < 0.6 || Math.abs(x - 5) < 0.6 || isReserved(x, z, 0.1, 0.1)) continue; const t = inst('city-suburban', rnd() > 0.4 ? 'tree-large' : 'tree-small'); t.scale.setScalar(2.0 + rnd() * 0.8); t.position.set(x, 0, z); world.add(t); }
 }
@@ -273,7 +273,7 @@ function applyPose(ch, p) {
 
 let hero, npcs = [], blockers = [], cars = [];
 function buildPeople() {
-  hero = new Char('character-male-f', 0.42); hero.x = LOC.homeDoor.x; hero.z = LOC.homeDoor.z + 0.1; hero.yaw = 0; hero.path = null; hero.onArrive = null;
+  hero = new Char('character-male-f', 0.6); hero.x = LOC.homeDoor.x; hero.z = LOC.homeDoor.z + 0.1; hero.yaw = 0; hero.path = null; hero.onArrive = null;
   const names = ['character-male-b', 'character-male-d', 'character-male-e', 'character-female-a', 'character-female-c', 'character-male-c'];
   for (let i = 0; i < 6; i++) {
     const c = new Char(names[i], 0.42); c.x = -5 + rnd() * 10; c.z = (i === 2 || i === 3) ? 5.46 : (i % 2 ? 0.46 : -0.46); c.dir = rnd() > 0.5 ? 1 : -1; c.v = 0.2 + rnd() * 0.12; c.play('walk', 0, 0.8); npcs.push(c);
@@ -575,10 +575,10 @@ function stepWorld(dt) {
 }
 function stepCamera(dt) {
   let tx = hero.x, tz = hero.z; if (camFocus) { camFocus.t -= dt; tx = camFocus.x; tz = camFocus.z; if (camFocus.t <= 0) camFocus = null; }
-  const portrait = innerWidth / innerHeight < 0.8, hgt = portrait ? 2.5 : 2.2, back = portrait ? 1.6 : 1.5;
+  const portrait = innerWidth / innerHeight < 0.8, hgt = portrait ? 1.75 : 1.6, back = portrait ? 1.05 : 1.0;
   const want = new THREE.Vector3(tx, hgt + (camFocus ? 0.5 : 0), tz + back + (camFocus ? 0.4 : 0));
   camPos.lerp(want, Math.min(1, dt * 4.5)); camera.position.copy(camPos);
-  camLook.lerp(new THREE.Vector3(tx, 0.1, tz - 0.05), Math.min(1, dt * 6)); camera.lookAt(camLook);
+  camLook.lerp(new THREE.Vector3(tx, 0.16, tz - 0.12), Math.min(1, dt * 6)); camera.lookAt(camLook);
   heroLight.position.set(hero.x, 0.5, hero.z + 0.15); sun.target.position.set(hero.x, 0, hero.z);
 }
 function frame() {

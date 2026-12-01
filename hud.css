@@ -9,14 +9,14 @@ body{display:block}
 #hud button,#hud .sheet{pointer-events:auto}
 .top{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:max(8px,env(safe-area-inset-top)) 10px 0;max-width:560px;margin:0 auto}
 .top .chip{background:rgba(15,26,46,.82);backdrop-filter:blur(4px)}
-.mini{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 50px);right:10px;width:128px;display:flex;flex-direction:column;gap:5px;background:rgba(15,26,46,.7);padding:7px 9px;border-radius:12px}
-.mini .bar label{font-size:11px;margin:0 0 2px;display:flex;justify-content:flex-start;gap:4px}
+.mini{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 50px);left:10px;right:10px;max-width:540px;margin:0 auto;display:flex;flex-direction:row;align-items:center;gap:10px;background:rgba(15,26,46,.7);padding:7px 9px;border-radius:12px}
+.mini .bar{flex:1}.mini .bar label{font-size:11px;margin:0 0 2px;display:flex;justify-content:flex-start;gap:4px}
 .mini .track{height:8px}
 .rank{font-size:12px;font-weight:700;color:#ffe58a}
-.status{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 50px);left:10px;max-width:50%;font-size:13px;font-weight:700;background:rgba(15,26,46,.7);padding:6px 10px;border-radius:12px;display:none}
+.status{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 100px);left:10px;max-width:50%;font-size:13px;font-weight:700;background:rgba(15,26,46,.7);padding:6px 10px;border-radius:12px;display:none}
 .status.on{display:block}
 .toast{position:absolute;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#ffe58a;text-shadow:0 1px 3px #000;min-height:20px;max-width:560px;margin:0 auto}
-.pray-banner{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 140px);left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#1f3a6b,#2d5a9a);border-radius:14px;padding:8px 16px;font-weight:800;font-size:15px;animation:glow 1.6s infinite;white-space:nowrap}
+.pray-banner{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 100px);left:auto;right:10px;margin:0;transform:none;font-size:13px;padding:6px 12px;;transform:translateX(-50%);background:linear-gradient(90deg,#1f3a6b,#2d5a9a);border-radius:14px;padding:8px 16px;font-weight:800;font-size:15px;animation:glow 1.6s infinite;white-space:nowrap}
 .pray-banner[hidden]{display:none}
 @keyframes glow{50%{box-shadow:0 0 18px rgba(255,229,138,.6)}}
 .joy{position:absolute;left:18px;bottom:calc(112px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);touch-action:none;pointer-events:auto}
@@ -44,4 +44,4 @@ body{display:block}
 .subbox .btn{min-height:44px;padding:8px}
 .subbox.dark{background:rgba(0,0,0,.92)}
 .cap{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:10px;color:#6c7b99}
-@media(min-width:700px){.joy{left:40px}.mini{right:calc(50% - 270px)}}
+@media(min-width:700px){.joy{left:40px}}
