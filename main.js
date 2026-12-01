@@ -11,7 +11,7 @@ function clockTxt(m) { const h = Math.floor(m / 60) % 24, mi = Math.floor(m % 60
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ================= GAME DATA (same economy as the 2D version) ================= */
-const DAY_START = 300, DAY_END = 1440, MPS = 7.6, DAY_LEN = DAY_END - DAY_START;
+const DAY_START = 300, DAY_END = 1440, MPS = 5.0, DAY_LEN = DAY_END - DAY_START;
 const BIZ = [
   { n: 'كشك صغير', base: 2500, prof: 400, w: 1, i: '🛒' },
   { n: 'محل', base: 20000, prof: 2500, w: 3, i: '🏪' },
@@ -121,7 +121,7 @@ function labelSprite(text, color = '#ffffff', bg = 'rgba(10,14,26,0.78)') {
 }
 function setLabel(sp, text, color, bg) { const n = labelSprite(text, color, bg); sp.material.map.dispose(); sp.material.map = n.material.map; sp.material.needsUpdate = true; }
 
-const LOC = { homeDoor: { x: -3, z: -0.4 }, work: { x: 3.0, z: -0.42 }, mat: { x: -3.0, z: 1.15 }, market: { x: 3.05, z: 0.5 } };
+const LOC = { homeDoor: { x: -3, z: -0.2 }, work: { x: 3.0, z: -0.2 }, mat: { x: -3.0, z: 1.15 }, market: { x: 3.05, z: 0.5 } };
 const bizSlots = [
   { kit: 'city-commercial', name: 'building-c', x: -4.15, z: 4.2, rot: 0, sc: 0.62 },
   { kit: 'city-commercial', name: 'building-a', x: -2.4, z: 4.0, rot: 0, sc: 0.95 },
@@ -273,7 +273,7 @@ function applyPose(ch, p) {
 
 let hero, npcs = [], blockers = [], cars = [];
 function buildPeople() {
-  hero = new Char('character-male-f', 0.42); hero.x = LOC.homeDoor.x; hero.z = LOC.homeDoor.z + 0.35; hero.yaw = 0; hero.path = null; hero.onArrive = null;
+  hero = new Char('character-male-f', 0.42); hero.x = LOC.homeDoor.x; hero.z = LOC.homeDoor.z + 0.1; hero.yaw = 0; hero.path = null; hero.onArrive = null;
   const names = ['character-male-b', 'character-male-d', 'character-male-e', 'character-female-a', 'character-female-c', 'character-male-c'];
   for (let i = 0; i < 6; i++) {
     const c = new Char(names[i], 0.42); c.x = -5 + rnd() * 10; c.z = (i === 2 || i === 3) ? 5.46 : (i % 2 ? 0.46 : -0.46); c.dir = rnd() > 0.5 ? 1 : -1; c.v = 0.2 + rnd() * 0.12; c.play('walk', 0, 0.8); npcs.push(c);
@@ -383,7 +383,7 @@ function endDay() {
   s.day++; s.min = DAY_START; s.earnedToday = 0; s.energy = s.mood >= 50 ? 100 : 80; s.prayed = {};
   if (!s.eventAt || s.eventAt < s.clock) s.eventAt = s.clock + 1200 + Math.random() * 900;
   log(full ? 'غطيت مصاريف البيت' : 'ماقدرتش أغطي كل المصاريف');
-  cancelAct(); hero.x = LOC.homeDoor.x; hero.z = LOC.homeDoor.z + 0.35; hero.holder.visible = true; save();
+  cancelAct(); hero.x = LOC.homeDoor.x; hero.z = LOC.homeDoor.z + 0.1; hero.holder.visible = true; save();
 }
 
 function onSceneStart() {
@@ -575,7 +575,7 @@ function stepWorld(dt) {
 }
 function stepCamera(dt) {
   let tx = hero.x, tz = hero.z; if (camFocus) { camFocus.t -= dt; tx = camFocus.x; tz = camFocus.z; if (camFocus.t <= 0) camFocus = null; }
-  const portrait = innerWidth / innerHeight < 0.8, hgt = portrait ? 3.3 : 2.6, back = portrait ? 2.3 : 1.9;
+  const portrait = innerWidth / innerHeight < 0.8, hgt = portrait ? 2.5 : 2.2, back = portrait ? 1.6 : 1.5;
   const want = new THREE.Vector3(tx, hgt + (camFocus ? 0.5 : 0), tz + back + (camFocus ? 0.4 : 0));
   camPos.lerp(want, Math.min(1, dt * 4.5)); camera.position.copy(camPos);
   camLook.lerp(new THREE.Vector3(tx, 0.1, tz - 0.05), Math.min(1, dt * 6)); camera.lookAt(camLook);
