@@ -576,7 +576,7 @@ function stepWorld(dt) {
 function stepCamera(dt) {
   let tx = hero.x, tz = hero.z; if (camFocus) { camFocus.t -= dt; tx = camFocus.x; tz = camFocus.z; if (camFocus.t <= 0) camFocus = null; }
   const portrait = innerWidth / innerHeight < 0.8, hgt = portrait ? 1.75 : 1.6, back = portrait ? 1.05 : 1.0;
-  const want = new THREE.Vector3(tx, hgt + (camFocus ? 0.5 : 0), tz + back + (camFocus ? 0.4 : 0));
+  const want = new THREE.Vector3(tx, hgt + (camFocus ? 0.5 : 0), tz + ((act.k === 'praying' || act.k === 'goMosque') && !camFocus ? -back * 1.2 : back + (camFocus ? 0.4 : 0)));
   camPos.lerp(want, Math.min(1, dt * 4.5)); camera.position.copy(camPos);
   camLook.lerp(new THREE.Vector3(tx, 0.16, tz - 0.12), Math.min(1, dt * 6)); camera.lookAt(camLook);
   heroLight.position.set(hero.x, 0.5, hero.z + 0.15); sun.target.position.set(hero.x, 0, hero.z);
