@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1a2e">
+<title>كفاح | رحلة من الصفر</title>
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="hud.css?v=1">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="loading"><div class="ld-ic">🏙️</div><div class="ld-t">جاري تحميل الحي…</div><div class="ld-bar"><i id="ldBar"></i></div></div>
+
+<div id="hud" hidden>
+  <header class="top">
+    <div class="chip"><span id="dayTxt">اليوم ١</span><b id="clockTxt">٦:٠٠ ص</b></div>
+    <div class="chip money"><span>💰</span><b id="money">٠</b></div>
+    <button id="snd" class="chip sndbtn" type="button" aria-label="الصوت">🔊</button>
+  </header>
+  <div class="mini">
+    <div class="bar"><label>⚡ <b id="enTxt"></b></label><div class="track"><i id="enBar"></i></div></div>
+    <div class="bar"><label>🏠 <b id="moodTxt"></b></label><div class="track"><i id="moodBar"></i></div></div>
+    <div class="rank" id="rankTag">عامل يومية</div>
+  </div>
+  <div id="status" class="status"></div>
+  <div id="toast" class="toast"></div>
+  <div id="prayBanner" class="pray-banner" hidden><span id="prayTxt"></span></div>
+
+  <div id="joy" class="joy"><div id="knob" class="knob"></div></div>
+
+  <div class="actions">
+    <button type="button" id="bWork" class="ab"><i>💪</i>اشتغل</button>
+    <button type="button" id="bPray" class="ab"><i>🕌</i>صلّي</button>
+    <button type="button" id="bRest" class="ab"><i>🏠</i>ارتاح</button>
+    <button type="button" id="bEat" class="ab"><i>🍞</i>كُل</button>
+    <button type="button" id="bMenu" class="ab"><i>📋</i>القائمة</button>
+  </div>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-in">
+      <div class="sheet-head"><b>القائمة</b><button type="button" id="sheetX" class="x">✕</button></div>
+      <div class="tabs">
+        <button type="button" data-t="biz" class="on">🏭 مشاريع</button>
+        <button type="button" data-t="skill">📚 تطوير</button>
+        <button type="button" data-t="life">👨‍👩‍👦 حياتك</button>
+      </div>
+      <div class="panel on" id="p-biz"><div id="bizList" class="list"></div></div>
+      <div class="panel" id="p-skill"><div id="skillList" class="list"></div></div>
+      <div class="panel" id="p-life"><div id="lifeBox" class="life"></div></div>
+    </div>
+  </div>
+</div>
+<div id="overlay" class="overlay" hidden></div>
+<div id="subs" class="subs" hidden></div>
+<script type="module" src="main.js?v=1"></script>
+</body>
+</html>
